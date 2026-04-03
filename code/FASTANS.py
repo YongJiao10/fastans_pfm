@@ -31,12 +31,12 @@ rely on the presence of the binaries in ``$PATH`` and on valid input files.
 Author: Maximilian Lueckel, mlueckel@uni-mainz.de
 """
 import os
-
+import simnibs
 #==============================================================================
 # PATHS
 #==============================================================================
-
-FASTANS_installation_folderpath = '/media/maximilian/e4713b47-344e-4ac6-85dd-b6769e0cbfa81/FASTANS'
+ROOT_DIR = '/home/yojiao/FASTANS'
+FASTANS_installation_folderpath = f'{ROOT_DIR}/FASTANS'
 resources_folderpath = os.path.join(FASTANS_installation_folderpath, 'resources')
 
 #==============================================================================
@@ -1396,6 +1396,11 @@ def fast_pfm(timeseries_filepath, parcellation, output_folderpath, surface_midth
     elif parcellation == 'Hermosillo2024':
         priors_filepath = os.path.join(FASTANS_installation_folderpath, 'resources', 'PFM', 'priors', 'Hermosillo2024', 'Hermosillo2024_priors.pickle')
         labels_filepath = os.path.join(FASTANS_installation_folderpath, 'resources', 'PFM', 'priors', 'Hermosillo2024', 'Hermosillo2024_LabelList.txt')
+    elif parcellation == 'Schaefer2018_7':
+        priors_filepath = os.path.join(FASTANS_installation_folderpath, 'resources', 'PFM', 'priors', 'Schaefer2018_7', 'Schaefer2018_7_priors.pickle')
+        labels_filepath = os.path.join(FASTANS_installation_folderpath, 'resources', 'PFM', 'priors', 'Schaefer2018_7', 'Schaefer2018_7_LabelList.txt')
+    else:
+        raise ValueError("Unknown parcellation: " + parcellation)
 
     cifti_template_cortex = load_cifti_values(os.path.join(resources_folderpath, 'templates', 'CORTEX.32k_fs_LR.dscalar.nii'))
 

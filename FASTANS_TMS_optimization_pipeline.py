@@ -39,32 +39,33 @@ import numpy as np
 #=============================================================================
 # Specify software locations
 #=============================================================================
+ROOT_DIR = '/home/yojiao/FASTANS'
+subjects_derivatives = '/home/yojiao/LSS/jianglab/3_Data_Working/fmriprep_processed_JJ_TMS'
+FASTANS_installation_folderpath = f'{ROOT_DIR}/FASTANS'
+simnibs_installation_path = '/home/yojiao/.conda/envs/simnibs_env/lib/python3.11/site-packages/simnibs'
 
-FASTANS_installation_folderpath = '/media/maximilian/e4713b47-344e-4ac6-85dd-b6769e0cbfa81/FASTANS'
-simnibs_installation_path = '/home/maximilian/SimNIBS-4.5'
-
-#=============================================================================
+#=============================================================================5
 # FASTANS configuration
 #=============================================================================
 
 # Name of output folder
-output_foldername = 'output_foldername'
+output_foldername = 'Frontoparietal'
 
 # Full path to output folder
-output_folderpath = os.path.join('/path/to/output/folder', output_foldername)
+output_folderpath = os.path.join(f'{ROOT_DIR}/test_1030', output_foldername)
 
 # Path to subject-specific SimNIBS m2m folder
-m2m_folderpath = ''
+m2m_folderpath = f'{subjects_derivatives}/SimNIBS/m2m_1030'
 
 # Functional network map (.dlabel.nii/.dscalar.nii/.dtseries.nii file; 32k_fs_LR space)
-FCmap_filepath = '/path/to/m2m_folder'
+FCmap_filepath = f'{ROOT_DIR}/FASTANS/resources/example_data/PFM/PFM_Lynch2024priors.dlabel.nii'
 
 # Subject midthickness surfaces (.surf.gii files; 32k_fs_LR space)
-surface_midthickness_left_filepath = '/path/to/left_midthickness_surface.surf.gii'
-surface_midthickness_right_filepath = '/path/to/right_midthickness_surface.surf.gii'
+surface_midthickness_left_filepath = f'{subjects_derivatives}/derivatives_surf/sub-1030/anat/sub-1030_hemi-L_space-fsLR_den-32k_midthickness.surf.gii'
+surface_midthickness_right_filepath = f'{subjects_derivatives}/derivatives_surf/sub-1030/anat/sub-1030_hemi-R_space-fsLR_den-32k_midthickness.surf.gii'
 
 # Sulcal depth map (.dscalar.nii file; 32k_fs_LR space)
-sulcal_depth_filepath = '/path/to/suclal_depth.dscalar.nii'
+sulcal_depth_filepath = f'{subjects_derivatives}/derivatives_surf/sub-1030/anat/sub-1030_space-fsLR_den-91k_sulc.dscalar.nii'
 
 # Type of FC map ('metric' or 'parcellation') — this pipeline expects 'parcellation'.
 FCmap_type = 'parcellation'
@@ -100,12 +101,13 @@ didt = 1 * 1e6
 n_placements = 1
 
 # Coil model file
-coil_filepath = os.path.join(simnibs_installation_path, 'resources', 'coil_models', 'Drakaki_BrainStim_2022', coil_model + '.ccd')
+# coil_filepath = os.path.join(simnibs_installation_path, 'simnibs','resources', 'coil_models', 'Drakaki_BrainStim_2022', coil_model + '.ccd')
+coil_filepath = f'{ROOT_DIR}/simnibsPackages/simnibs/resources/coil_models/Drakaki_BrainStim_2022/{coil_model}.ccd'
 
 #=============================================================================
 # Load FASTANS
 #=============================================================================
-
+print('+++ Loading FASTANS....')
 import sys
 sys.path.append(os.path.join(FASTANS_installation_folderpath, 'code'))
 os.chdir(os.path.join(FASTANS_installation_folderpath, 'code'))

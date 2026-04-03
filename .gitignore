@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+
+# Large Files & Data
+*.pdf
+*.dtseries.nii
+*.msh
+*.pickle
+*.nii.gz
+*.mgz
+*.geo
+*.border
+*.func.gii
+*.surf.gii
+*.shape.gii
+*.dscalar.nii
+*.gz
+charm_report.html
+# *.dlabel.nii  # Keeping PFM labels as they are small and relevant to the repo name
+resources/example_data/
+m2m_*/
+
+# OS
+.DS_Store

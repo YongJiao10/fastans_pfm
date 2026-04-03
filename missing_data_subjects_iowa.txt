@@ -1,0 +1,3 @@
+--- MISSING DATA REPORT ---
+sub-1028 MISSING: Func (dtseries), Surf Left (hemi-L), Surf Right (hemi-R)
+sub-3012 MISSING: Func (dtseries), Surf Left (hemi-L), Surf Right (hemi-R)
